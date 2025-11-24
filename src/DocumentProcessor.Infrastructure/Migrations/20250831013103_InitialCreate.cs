@@ -13,17 +13,20 @@ namespace DocumentProcessor.Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.EnsureSchema(
+                name: "dps_dbo");
+
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
                 {
-                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Id = table.Column<string>(type: "text", nullable: false),
+                    Description = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    IsActive = table.Column<bool>(type: "boolean", nullable: false),
+                    Name = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    NormalizedName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -34,30 +37,30 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 name: "AspNetUsers",
                 columns: table => new
                 {
-                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    FirstName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    LastName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    Department = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    ProfilePictureUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    LastLoginAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    DocumentQuota = table.Column<int>(type: "int", nullable: true),
-                    DocumentsProcessedCount = table.Column<int>(type: "int", nullable: false),
-                    UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
-                    PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
-                    TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
-                    LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                    LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
-                    AccessFailedCount = table.Column<int>(type: "int", nullable: false)
+                    Id = table.Column<string>(type: "text", nullable: false),
+                    FirstName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    LastName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    Department = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    ProfilePictureUrl = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    LastLoginAt = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    IsActive = table.Column<bool>(type: "boolean", nullable: false),
+                    DocumentQuota = table.Column<int>(type: "integer", nullable: true),
+                    DocumentsProcessedCount = table.Column<int>(type: "integer", nullable: false),
+                    UserName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    NormalizedUserName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    Email = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    NormalizedEmail = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    EmailConfirmed = table.Column<bool>(type: "boolean", nullable: false),
+                    PasswordHash = table.Column<string>(type: "text", nullable: true),
+                    SecurityStamp = table.Column<string>(type: "text", nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "text", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "text", nullable: true),
+                    PhoneNumberConfirmed = table.Column<bool>(type: "boolean", nullable: false),
+                    TwoFactorEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                    LockoutEnd = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                    LockoutEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                    AccessFailedCount = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -65,35 +68,36 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "DocumentTypes",
+                name: "documenttypes",
+                schema: "dps_dbo",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
-                    Category = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    Priority = table.Column<int>(type: "int", nullable: false),
-                    FileExtensions = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    Keywords = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
-                    ProcessingRules = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    description = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
+                    category = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    isactive = table.Column<bool>(type: "boolean", nullable: false),
+                    priority = table.Column<int>(type: "integer", nullable: false),
+                    fileextensions = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    keywords = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
+                    processingrules = table.Column<string>(type: "text", nullable: true),
+                    createdat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    updatedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_DocumentTypes", x => x.Id);
+                    table.PrimaryKey("PK_DocumentTypes", x => x.id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "AspNetRoleClaims",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", Npgsql.EntityFrameworkCore.PostgreSQL.Metadata.NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    RoleId = table.Column<string>(type: "text", nullable: false),
+                    ClaimType = table.Column<string>(type: "text", nullable: true),
+                    ClaimValue = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -110,11 +114,11 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 name: "AspNetUserClaims",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", Npgsql.EntityFrameworkCore.PostgreSQL.Metadata.NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    UserId = table.Column<string>(type: "text", nullable: false),
+                    ClaimType = table.Column<string>(type: "text", nullable: true),
+                    ClaimValue = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -131,10 +135,10 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 name: "AspNetUserLogins",
                 columns: table => new
                 {
-                    LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ProviderKey = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ProviderDisplayName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    LoginProvider = table.Column<string>(type: "text", nullable: false),
+                    ProviderKey = table.Column<string>(type: "text", nullable: false),
+                    ProviderDisplayName = table.Column<string>(type: "text", nullable: true),
+                    UserId = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -151,8 +155,8 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 name: "AspNetUserRoles",
                 columns: table => new
                 {
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    UserId = table.Column<string>(type: "text", nullable: false),
+                    RoleId = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -175,10 +179,10 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 name: "AspNetUserTokens",
                 columns: table => new
                 {
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Value = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    UserId = table.Column<string>(type: "text", nullable: false),
+                    LoginProvider = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
+                    Value = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -192,58 +196,60 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "UserActivityLogs",
+                name: "useractivitylogs",
+                schema: "dps_dbo",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UserId = table.Column<string>(type: "nvarchar(450)", maxLength: 450, nullable: false),
-                    Activity = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    Details = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
-                    IpAddress = table.Column<string>(type: "nvarchar(45)", maxLength: 45, nullable: true),
-                    UserAgent = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    Timestamp = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    userid = table.Column<string>(type: "character varying(450)", maxLength: 450, nullable: false),
+                    activity = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    details = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
+                    ipaddress = table.Column<string>(type: "character varying(45)", maxLength: 45, nullable: true),
+                    useragent = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    timestamp = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserActivityLogs", x => x.Id);
+                    table.PrimaryKey("PK_UserActivityLogs", x => x.id);
                     table.ForeignKey(
                         name: "FK_UserActivityLogs_AspNetUsers_UserId",
-                        column: x => x.UserId,
+                        column: x => x.userid,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Documents",
+                name: "documents",
+                schema: "dps_dbo",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    FileName = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
-                    OriginalFileName = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
-                    FileExtension = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    FileSize = table.Column<long>(type: "bigint", nullable: false),
-                    ContentType = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    StoragePath = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
-                    S3Key = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    S3Bucket = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    Source = table.Column<int>(type: "int", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false),
-                    DocumentTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    ExtractedText = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Summary = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    UploadedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ProcessedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UploadedBy = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UploadedById = table.Column<string>(type: "nvarchar(450)", nullable: true)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    filename = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
+                    originalfilename = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false),
+                    fileextension = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    filesize = table.Column<long>(type: "bigint", nullable: false),
+                    contenttype = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    storagepath = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: false),
+                    s3key = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    s3bucket = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    source = table.Column<int>(type: "integer", nullable: false),
+                    status = table.Column<int>(type: "integer", nullable: false),
+                    documenttypeid = table.Column<Guid>(type: "uuid", nullable: true),
+                    extractedtext = table.Column<string>(type: "text", nullable: true),
+                    summary = table.Column<string>(type: "text", nullable: true),
+                    uploadedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    processedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    uploadedby = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    createdat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    updatedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    isdeleted = table.Column<bool>(type: "boolean", nullable: false),
+                    deletedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    UploadedById = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Documents", x => x.Id);
+                    table.PrimaryKey("PK_Documents", x => x.id);
                     table.ForeignKey(
                         name: "FK_Documents_AspNetUsers_UploadedById",
                         column: x => x.UploadedById,
@@ -252,114 +258,123 @@ namespace DocumentProcessor.Infrastructure.Migrations
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Documents_DocumentTypes_DocumentTypeId",
-                        column: x => x.DocumentTypeId,
-                        principalTable: "DocumentTypes",
-                        principalColumn: "Id");
+                        column: x => x.documenttypeid,
+                        principalSchema: "dps_dbo",
+                        principalTable: "documenttypes",
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
-                name: "Classifications",
+                name: "classifications",
+                schema: "dps_dbo",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DocumentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DocumentTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ConfidenceScore = table.Column<double>(type: "float", nullable: false),
-                    Method = table.Column<int>(type: "int", nullable: false),
-                    AIModelUsed = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    AIResponse = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ExtractedIntents = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ExtractedEntities = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    IsManuallyVerified = table.Column<bool>(type: "bit", nullable: false),
-                    VerifiedBy = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    VerifiedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ClassifiedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    documentid = table.Column<Guid>(type: "uuid", nullable: false),
+                    documenttypeid = table.Column<Guid>(type: "uuid", nullable: false),
+                    confidencescore = table.Column<double>(type: "double precision", nullable: false),
+                    method = table.Column<int>(type: "integer", nullable: false),
+                    aimodelused = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    airesponse = table.Column<string>(type: "text", nullable: true),
+                    extractedintents = table.Column<string>(type: "text", nullable: true),
+                    extractedentities = table.Column<string>(type: "text", nullable: true),
+                    ismanuallyverified = table.Column<bool>(type: "boolean", nullable: false),
+                    verifiedby = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    verifiedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    classifiedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    createdat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    updatedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Classifications", x => x.Id);
+                    table.PrimaryKey("PK_Classifications", x => x.id);
                     table.ForeignKey(
                         name: "FK_Classifications_DocumentTypes_DocumentTypeId",
-                        column: x => x.DocumentTypeId,
-                        principalTable: "DocumentTypes",
-                        principalColumn: "Id",
+                        column: x => x.documenttypeid,
+                        principalSchema: "dps_dbo",
+                        principalTable: "documenttypes",
+                        principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Classifications_Documents_DocumentId",
-                        column: x => x.DocumentId,
-                        principalTable: "Documents",
-                        principalColumn: "Id",
+                        column: x => x.documentid,
+                        principalSchema: "dps_dbo",
+                        principalTable: "documents",
+                        principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "DocumentMetadata",
+                name: "documentmetadata",
+                schema: "dps_dbo",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DocumentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Author = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    Title = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    Subject = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    Keywords = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
-                    CreationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ModificationDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    PageCount = table.Column<int>(type: "int", nullable: true),
-                    WordCount = table.Column<int>(type: "int", nullable: true),
-                    Language = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
-                    CustomMetadata = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Tags = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    documentid = table.Column<Guid>(type: "uuid", nullable: false),
+                    author = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    title = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    subject = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    keywords = table.Column<string>(type: "character varying(2000)", maxLength: 2000, nullable: true),
+                    creationdate = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    modificationdate = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    pagecount = table.Column<int>(type: "integer", nullable: true),
+                    wordcount = table.Column<int>(type: "integer", nullable: true),
+                    language = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: true),
+                    custommetadata = table.Column<string>(type: "text", nullable: true),
+                    createdat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    updatedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    tags = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_DocumentMetadata", x => x.Id);
+                    table.PrimaryKey("PK_DocumentMetadata", x => x.id);
                     table.ForeignKey(
                         name: "FK_DocumentMetadata_Documents_DocumentId",
-                        column: x => x.DocumentId,
-                        principalTable: "Documents",
-                        principalColumn: "Id",
+                        column: x => x.documentid,
+                        principalSchema: "dps_dbo",
+                        principalTable: "documents",
+                        principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "ProcessingQueues",
+                name: "processingqueues",
+                schema: "dps_dbo",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DocumentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ProcessingType = table.Column<int>(type: "int", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false),
-                    Priority = table.Column<int>(type: "int", nullable: false),
-                    RetryCount = table.Column<int>(type: "int", nullable: false),
-                    MaxRetries = table.Column<int>(type: "int", nullable: false),
-                    StartedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    CompletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ErrorMessage = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
-                    ErrorDetails = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ProcessorId = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    ResultData = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    NextRetryAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    documentid = table.Column<Guid>(type: "uuid", nullable: false),
+                    processingtype = table.Column<int>(type: "integer", nullable: false),
+                    status = table.Column<int>(type: "integer", nullable: false),
+                    priority = table.Column<int>(type: "integer", nullable: false),
+                    retrycount = table.Column<int>(type: "integer", nullable: false),
+                    maxretries = table.Column<int>(type: "integer", nullable: false),
+                    startedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    completedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    errormessage = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
+                    errordetails = table.Column<string>(type: "text", nullable: true),
+                    processorid = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    resultdata = table.Column<string>(type: "text", nullable: true),
+                    createdat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    updatedat = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    nextretryat = table.Column<DateTime>(type: "timestamp without time zone", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ProcessingQueues", x => x.Id);
+                    table.PrimaryKey("PK_ProcessingQueues", x => x.id);
                     table.ForeignKey(
                         name: "FK_ProcessingQueues_Documents_DocumentId",
-                        column: x => x.DocumentId,
-                        principalTable: "Documents",
-                        principalColumn: "Id",
+                        column: x => x.documentid,
+                        principalSchema: "dps_dbo",
+                        principalTable: "documents",
+                        principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.InsertData(
-                table: "DocumentTypes",
-                columns: new[] { "Id", "Category", "CreatedAt", "Description", "FileExtensions", "IsActive", "Keywords", "Name", "Priority", "ProcessingRules", "UpdatedAt" },
+                schema: "dps_dbo",
+                table: "documenttypes",
+                columns: new[] { "id", "category", "createdat", "description", "fileextensions", "isactive", "keywords", "name", "priority", "processingrules", "updatedat" },
                 values: new object[,]
                 {
                     { new Guid("11111111-1111-1111-1111-111111111111"), "Financial", new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Commercial invoice documents", ".pdf,.doc,.docx", true, null, "Invoice", 1, null, new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
@@ -425,105 +440,125 @@ namespace DocumentProcessor.Infrastructure.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_Classifications_ClassifiedAt",
-                table: "Classifications",
-                column: "ClassifiedAt");
+                schema: "dps_dbo",
+                table: "classifications",
+                column: "classifiedat");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Classifications_ConfidenceScore",
-                table: "Classifications",
-                column: "ConfidenceScore");
+                schema: "dps_dbo",
+                table: "classifications",
+                column: "confidencescore");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Classifications_DocumentId_DocumentTypeId",
-                table: "Classifications",
-                columns: new[] { "DocumentId", "DocumentTypeId" });
+                schema: "dps_dbo",
+                table: "classifications",
+                columns: new[] { "documentid", "documenttypeid" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Classifications_DocumentTypeId",
-                table: "Classifications",
-                column: "DocumentTypeId");
+                schema: "dps_dbo",
+                table: "classifications",
+                column: "documenttypeid");
 
             migrationBuilder.CreateIndex(
                 name: "IX_DocumentMetadata_DocumentId",
-                table: "DocumentMetadata",
-                column: "DocumentId",
+                schema: "dps_dbo",
+                table: "documentmetadata",
+                column: "documentid",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Documents_DocumentTypeId",
-                table: "Documents",
-                column: "DocumentTypeId");
+                schema: "dps_dbo",
+                table: "documents",
+                column: "documenttypeid");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Documents_IsDeleted",
-                table: "Documents",
-                column: "IsDeleted");
+                schema: "dps_dbo",
+                table: "documents",
+                column: "isdeleted");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Documents_Status",
-                table: "Documents",
-                column: "Status");
+                schema: "dps_dbo",
+                table: "documents",
+                column: "status");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Documents_UploadedAt",
-                table: "Documents",
-                column: "UploadedAt");
+                schema: "dps_dbo",
+                table: "documents",
+                column: "uploadedat");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Documents_UploadedById",
-                table: "Documents",
+                schema: "dps_dbo",
+                table: "documents",
                 column: "UploadedById");
 
             migrationBuilder.CreateIndex(
                 name: "IX_DocumentTypes_Category",
-                table: "DocumentTypes",
-                column: "Category");
+                schema: "dps_dbo",
+                table: "documenttypes",
+                column: "category");
 
             migrationBuilder.CreateIndex(
                 name: "IX_DocumentTypes_IsActive",
-                table: "DocumentTypes",
-                column: "IsActive");
+                schema: "dps_dbo",
+                table: "documenttypes",
+                column: "isactive");
 
             migrationBuilder.CreateIndex(
                 name: "IX_DocumentTypes_Name",
-                table: "DocumentTypes",
-                column: "Name",
+                schema: "dps_dbo",
+                table: "documenttypes",
+                column: "name",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProcessingQueues_CreatedAt",
-                table: "ProcessingQueues",
-                column: "CreatedAt");
+                schema: "dps_dbo",
+                table: "processingqueues",
+                column: "createdat");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProcessingQueues_DocumentId",
-                table: "ProcessingQueues",
-                column: "DocumentId");
+                schema: "dps_dbo",
+                table: "processingqueues",
+                column: "documentid");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProcessingQueues_Priority",
-                table: "ProcessingQueues",
-                column: "Priority");
+                schema: "dps_dbo",
+                table: "processingqueues",
+                column: "priority");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProcessingQueues_Status",
-                table: "ProcessingQueues",
-                column: "Status");
+                schema: "dps_dbo",
+                table: "processingqueues",
+                column: "status");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProcessingQueues_Status_Priority",
-                table: "ProcessingQueues",
-                columns: new[] { "Status", "Priority" });
+                schema: "dps_dbo",
+                table: "processingqueues",
+                columns: new[] { "status", "priority" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserActivityLogs_Timestamp",
-                table: "UserActivityLogs",
-                column: "Timestamp");
+                schema: "dps_dbo",
+                table: "useractivitylogs",
+                column: "timestamp");
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserActivityLogs_UserId",
-                table: "UserActivityLogs",
-                column: "UserId");
+                schema: "dps_dbo",
+                table: "useractivitylogs",
+                column: "userid");
         }
 
         /// <inheritdoc />
@@ -545,28 +580,34 @@ namespace DocumentProcessor.Infrastructure.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "Classifications");
+                name: "classifications",
+                schema: "dps_dbo");
 
             migrationBuilder.DropTable(
-                name: "DocumentMetadata");
+                name: "documentmetadata",
+                schema: "dps_dbo");
 
             migrationBuilder.DropTable(
-                name: "ProcessingQueues");
+                name: "processingqueues",
+                schema: "dps_dbo");
 
             migrationBuilder.DropTable(
-                name: "UserActivityLogs");
+                name: "useractivitylogs",
+                schema: "dps_dbo");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "Documents");
+                name: "documents",
+                schema: "dps_dbo");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "DocumentTypes");
+                name: "documenttypes",
+                schema: "dps_dbo");
         }
     }
 }

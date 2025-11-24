@@ -1,0 +1,13 @@
+{
+  "DocumentProcessor.Core": [
+    "Microsoft.AspNetCore.Identity.EntityFrameworkCore"
+  ],
+  "DocumentProcessor.Infrastructure": [
+    "Microsoft.Extensions.Configuration.Json",
+    "PdfPig"
+  ],
+  "DocumentProcessor.Application": [],
+  "DocumentProcessor.Web": [
+    "Npgsql.EntityFrameworkCore.PostgreSQL"
+  ]
+}

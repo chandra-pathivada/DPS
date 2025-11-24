@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -31,7 +31,7 @@ namespace DocumentProcessor.Infrastructure.Repositories
         public new async Task<IEnumerable<DocumentType>> GetAllAsync()
         {
             var documentTypeDtos = await _context.Database.SqlQueryRaw<DocumentTypeDto>(
-                "EXEC dbo.GetDocumentTypes").ToListAsync();
+                "SELECT * FROM dps_dbo.get_document_types()").ToListAsync();
             
             return documentTypeDtos.Select(dto => dto.ToDocumentType()).ToList();
         }

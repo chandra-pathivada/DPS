@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -32,7 +32,7 @@ namespace DocumentProcessor.Infrastructure.Repositories
         public async Task<Document?> GetByIdAsync(Guid id)
         {
             var documentDtos = await _context.Database.SqlQueryRaw<DocumentDto>(
-                "EXEC dbo.GetDocumentById @DocumentId = {0}", id).ToListAsync();
+                "SELECT * FROM dps_dbo.get_document_by_id({0})", id).ToListAsync();
             var documentDto = documentDtos.FirstOrDefault();
             
             if (documentDto == null) return null;
@@ -60,7 +60,7 @@ namespace DocumentProcessor.Infrastructure.Repositories
         public new async Task<IEnumerable<Document>> GetAllAsync()
         {
             var documentDtos = await _context.Database.SqlQueryRaw<DocumentDto>(
-                "EXEC dbo.GetAllDocuments").ToListAsync();
+                "SELECT * FROM dps_dbo.get_all_documents()").ToListAsync();
             
             var documents = documentDtos.Select(dto => dto.ToDocument()).ToList();
             
@@ -121,7 +121,7 @@ namespace DocumentProcessor.Infrastructure.Repositories
         public async Task<IEnumerable<Document>> GetByUserAsync(string userId)
         {
             var documentDtos = await _context.Database.SqlQueryRaw<DocumentDto>(
-                "EXEC dbo.GetDocumentsByUser @UserId = {0}", userId).ToListAsync();
+                "SELECT * FROM dps_dbo.get_documents_by_user({0})", userId).ToListAsync();
             
             return documentDtos.Select(dto => dto.ToDocument()).ToList();
         }
@@ -208,7 +208,7 @@ namespace DocumentProcessor.Infrastructure.Repositories
         public new async Task<IEnumerable<Document>> GetPagedAsync(int pageNumber, int pageSize)
         {
             var documentDtos = await _context.Database.SqlQueryRaw<DocumentDto>(
-                "EXEC dbo.GetPagedDocuments @PageNumber = {0}, @PageSize = {1}", pageNumber, pageSize).ToListAsync();
+                "SELECT * FROM dps_dbo.get_paged_documents({0}, {1})", pageNumber, pageSize).ToListAsync();
             
             return documentDtos.Select(dto => dto.ToDocument()).ToList();
         }

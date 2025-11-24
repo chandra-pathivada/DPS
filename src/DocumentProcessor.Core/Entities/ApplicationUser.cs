@@ -1,6 +1,7 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DocumentProcessor.Core.Entities
 {
@@ -12,7 +13,10 @@ namespace DocumentProcessor.Core.Entities
         public string? ProfilePictureUrl { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? LastLoginAt { get; set; }
+        
+        [Column("isactive")]
         public bool IsActive { get; set; } = true;
+        
         public int? DocumentQuota { get; set; }
         public int DocumentsProcessedCount { get; set; }
         
@@ -25,18 +29,35 @@ namespace DocumentProcessor.Core.Entities
     {
         public string? Description { get; set; }
         public DateTime CreatedAt { get; set; }
+        
+        [Column("isactive")]
         public bool IsActive { get; set; } = true;
     }
 
+    [Table("useractivitylogs", Schema = "dps_dbo")]
     public class UserActivityLog
     {
+        [Column("id")]
         public Guid Id { get; set; }
+        
+        [Column("userid")]
         public string UserId { get; set; } = null!;
+        
         public ApplicationUser User { get; set; } = null!;
+        
+        [Column("activity")]
         public string Activity { get; set; } = null!;
+        
+        [Column("details")]
         public string? Details { get; set; }
+        
+        [Column("ipaddress")]
         public string? IpAddress { get; set; }
+        
+        [Column("useragent")]
         public string? UserAgent { get; set; }
+        
+        [Column("timestamp")]
         public DateTime Timestamp { get; set; }
     }
 }

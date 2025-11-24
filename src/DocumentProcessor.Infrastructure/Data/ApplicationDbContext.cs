@@ -1,4 +1,7 @@
-using System;
+﻿using System;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -8,6 +11,11 @@ namespace DocumentProcessor.Infrastructure.Data
 {
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, string>
     {
+        static ApplicationDbContext()
+        {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+        }
+
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
@@ -23,6 +31,13 @@ namespace DocumentProcessor.Infrastructure.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            // Configure boolean to int conversions for PostgreSQL NUMERIC(1,0)
+            modelBuilder.Entity<Document>().Property(e => e.IsDeleted).HasConversion<int>();
+            modelBuilder.Entity<DocumentType>().Property(e => e.IsActive).HasConversion<int>();
+            modelBuilder.Entity<Classification>().Property(e => e.IsManuallyVerified).HasConversion<int>();
+            modelBuilder.Entity<ApplicationUser>().Property(e => e.IsActive).HasConversion<int>();
+            modelBuilder.Entity<ApplicationRole>().Property(e => e.IsActive).HasConversion<int>();
 
             // Configure Document entity
             modelBuilder.Entity<Document>(entity =>
@@ -167,13 +182,13 @@ namespace DocumentProcessor.Infrastructure.Data
                 entity.HasIndex(e => e.IsActive);
             });
 
-            // Configure table names
-            modelBuilder.Entity<Document>().ToTable("Documents");
-            modelBuilder.Entity<DocumentType>().ToTable("DocumentTypes");
-            modelBuilder.Entity<Classification>().ToTable("Classifications");
-            modelBuilder.Entity<ProcessingQueue>().ToTable("ProcessingQueues");
-            modelBuilder.Entity<DocumentMetadata>().ToTable("DocumentMetadata");
-            modelBuilder.Entity<UserActivityLog>().ToTable("UserActivityLogs");
+            // Configure table names with PostgreSQL schema
+            modelBuilder.Entity<Document>().ToTable("documents", schema: "dps_dbo");
+            modelBuilder.Entity<DocumentType>().ToTable("documenttypes", schema: "dps_dbo");
+            modelBuilder.Entity<Classification>().ToTable("classifications", schema: "dps_dbo");
+            modelBuilder.Entity<ProcessingQueue>().ToTable("processingqueues", schema: "dps_dbo");
+            modelBuilder.Entity<DocumentMetadata>().ToTable("documentmetadata", schema: "dps_dbo");
+            modelBuilder.Entity<UserActivityLog>().ToTable("useractivitylogs", schema: "dps_dbo");
 
             // Seed initial document types
             var seedDate = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc);
